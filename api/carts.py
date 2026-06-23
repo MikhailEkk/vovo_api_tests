@@ -7,36 +7,37 @@ class ApiCarts:
         self.client = ApiClient()
 
 
-    def get_cart(self, cart_id):
+    def get_cart(self, cart_id: int):
 
         return self.client.get(
             f"/carts/{cart_id}"
         )
 
 
-    def add_cart(self, products, user_id):
+    def add_cart(self, products: list, user_id: int):
 
         return self.client.post(
             "/carts/add",
-            json = {
+            body = {
                 "userId": user_id,
                 "products": products
             }
         )
     
+    
     #получение корзин пользователя
-    def get_cart(self, user_id):
+    def get_user_carts(self, user_id: int):
 
         return self.client.get(
             f"/carts/user/{user_id}"
         )
         
     
-    def change_cart(self, cart_id, merge, new_products):
+    def change_cart(self, cart_id: int, merge: bool, new_products: list):
 
         return self.client.put(
             f"/carts/{cart_id}",
-            json = {
+            body = {
                 "merge": merge,
                 "products": new_products
             }
@@ -44,7 +45,7 @@ class ApiCarts:
         )
         
         
-    def delete_cart(self, cart_id):
+    def delete_cart(self, cart_id: int):
         return self.client.delete(
             f"/carts/{cart_id}"
         )

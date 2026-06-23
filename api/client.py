@@ -19,3 +19,17 @@ class ApiClient:
             json=body,
             **kwargs
         )
+        
+    
+    def put(self, endpoint, body):
+        
+        return requests.put(
+            BASE_URL + endpoint,
+            json = body,
+        )
+    
+    
+    def delete(self, endpoint):
+        return requests.delete(
+            BASE_URL + endpoint
+        )
