@@ -1,4 +1,4 @@
-from api.carts import ApiCarts
+﻿from api.carts import ApiCarts
 
 class TestCarts:
     def test_get_carts_user(self):
@@ -76,7 +76,7 @@ class TestCarts:
         
         totalProducts = data["totalProducts"] # получаем количество товаров в корзине до обновления
         
-        response = cart.change_cart(
+        response = cart.update_cart(
             cart_id = 1,
             merge = True,
             new_products = [

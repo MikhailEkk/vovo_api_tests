@@ -33,7 +33,7 @@ class ApiCarts:
         )
         
     
-    def change_cart(self, cart_id: int, merge: bool, new_products: list):
+    def update_cart(self, cart_id: int, merge: bool, new_products: list):
 
         return self.client.put(
             f"/carts/{cart_id}",
